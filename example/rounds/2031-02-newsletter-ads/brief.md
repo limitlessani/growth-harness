@@ -17,7 +17,7 @@ Made-up example.
 | A lost box arrived after six days and the bread was still good | Customer email, 9 January, used with permission |
 | Three loaves in a box, $24 | Shop page |
 
-## What earlier rounds taught us
+## Lessons to use this time
 
 - This is the first round. From the referral cards: people talk about handing over a loaf, not about the price.
 

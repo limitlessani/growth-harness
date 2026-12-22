@@ -32,10 +32,24 @@ class GridCheck(FolderTest):
 
     def test_empty_cell_and_repeated_id_fail(self):
         lines = rows(11)
-        lines[0] = "| C02 | n | | f0 | l0 | o0 | text |"
-        text = "\n".join(self.problems(lines))
-        self.assertIn("angle", text)
-        self.assertIn("C02", text)
+        lines[0] = "| C01 | n | | f0 | l0 | o0 | text |"
+        self.assertEqual(self.problems(lines), ["C01: angle is empty"])
+        lines = rows(11)
+        lines[0] = lines[0].replace("C01", "c02")
+        self.assertEqual(len(self.problems(lines)), 1)
+
+    def test_small_typing_differences_do_not_make_a_choice_new(self):
+        lines = rows(10) + ["| C99 | copy | **A0**. | f0\u00a0 | l9 | o9 | text |"]
+        self.assertEqual(len(self.problems(lines)), 1)
+
+    def test_a_table_without_its_dash_row_keeps_every_concept(self):
+        head = HEAD.splitlines()[0] + "\n"
+        self.assertEqual(len(grid.read(self.write("grid.md", head + "\n".join(rows(10))))), 10)
+
+    def test_an_escaped_bar_stays_inside_its_cell(self):
+        lines = rows(10)
+        lines[0] = lines[0].replace("| n1 |", "| this \\| that |")
+        self.assertEqual(self.problems(lines), [])
 
     def test_a_file_with_no_grid_is_refused(self):
         with self.assertRaises(Refused):

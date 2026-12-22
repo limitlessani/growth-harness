@@ -12,7 +12,7 @@ Made-up example.
 | Check | Result | What failed first, and the fix |
 |---|---|---|
 | Copy check | Pass | The first C01 draft said "freshly baked". The bread is not, so it now says "half baked" |
-| Looked at full size and phone size | Pass | The C07 list was too small on a phone. Made it bigger and cut a line |
+| Looked at full size and phone size | Pass | The C07 list was too small on a phone. Made it bigger and cut the Wednesday line |
 | Claims match the brief | Pass | |
 | Links | Pass | One link had the wrong town in its label |
 | Rights to pictures, fonts, sound | Pass | Both drawings are our own. The type is the reader's system font |

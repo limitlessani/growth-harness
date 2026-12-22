@@ -20,10 +20,10 @@ Never write a person's name in `approved_by` or `decided_by` unless they said ye
 
 ## How to record a change
 
-1. Before the change, copy `starter/change.json`, fill it in and show it to the approver.
+1. Before the change, copy `starter/change.json`, fill it in and show it to the approver. `id` can stay empty.
 2. After the yes, run `python3 growth.py add <folder> <file>`. If it is refused, fix the entry. Do not edit `changes.json` to get around it.
 3. Make the change.
-4. On the check date, get the real numbers and run `python3 growth.py close`. A bad result is written as plainly as a good one.
+4. On the check date, get the real numbers, ask the approver to decide, and close it. The command is in `playbooks/weekly-review.md`. A bad result is written as plainly as a good one.
 
 ## Where things are
 

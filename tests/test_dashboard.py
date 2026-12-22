@@ -41,6 +41,45 @@ class Dashboard(FolderTest):
         changelog.add(self.folder, entry(what="<script>alert(1)</script>"))
         self.assertNotIn("<script>alert", self.build())
 
+    def test_no_name_or_note_can_become_html(self):
+        bad = "<script>alert(1)</script>"
+        about = self.read("company.json")
+        self.write("company.json", dict(about, name=bad, what=bad, currency=bad, approvers=[bad],
+                                        funnel=[dict(step, label=bad) for step in about["funnel"]]))
+        self.write("channels.json", [{"name": bad, "stage": bad, "next": bad}])
+        for day in ("2031-05-11", "2031-05-18"):
+            self.write(f"snapshots/{day}.json", week(day, name=bad))
+        text = dict(area=bad, what=bad, why=bad, expected=bad, approved_by=bad)
+        changelog.add(self.folder, entry(id="a", **text))
+        changelog.add(self.folder, entry(id="b", **text))
+        changelog.close(self.folder, "b", today="2031-05-15", actual=bad, decision="keep", learned=bad, decided_by=bad)
+        self.assertNotIn("<script", self.build())
+
+    def test_files_in_the_wrong_shape_are_refused(self):
+        good = {name: self.read(name) for name in ("company.json", "channels.json")}
+        good["snapshots/2031-05-18.json"] = week("2031-05-18")
+        about = good["company.json"]
+        for name, bad in (
+            ("company.json", []), ("company.json", dict(about, funnel=["a", "b"])),
+            ("company.json", dict(about, funnel=[{"key": "a"}, {"key": "b"}])), ("company.json", dict(about, name=5)),
+            ("channels.json", {}), ("channels.json", ["Posters"]), ("channels.json", [{"stage": "x"}]),
+            ("channels.json", [{"name": "Posters", "next": 5}]), ("channels.json", good["channels.json"] * 2),
+            ("snapshots/2031-05-18.json", []), ("snapshots/2031-05-18.json", {"week_ending": "2031-05-18", "channels": "x"}),
+            ("snapshots/2031-05-18.json", week("2031-05-18", name=["x"])),
+            ("snapshots/2031-05-18.json", week("2031-05-18", spend=float("inf"))),
+            ("snapshots/2031-05-18.json", week("2031-05-25")),
+        ):
+            with self.subTest(name=name, bad=bad), self.assertRaises(Refused):
+                self.write(name, bad)
+                self.build()
+            self.write(name, good[name])
+
+    def test_a_missing_week_is_not_called_the_week_before(self):
+        self.assertIn("the week before", self.build())
+        (self.folder / "snapshots/2031-05-11.json").unlink()
+        self.write("snapshots/2031-05-04.json", week("2031-05-04"))
+        self.assertNotIn("the week before", self.build())
+
     def test_a_pretend_day_that_is_not_a_date_is_refused(self):
         self.write("company.json", dict(self.read("company.json"), pretend_today="<img onerror=x>"))
         with self.assertRaises(Refused):
@@ -60,6 +99,11 @@ class Dashboard(FolderTest):
         self.assertNotIn("no tracking check", self.build())
         self.write("channels.json", [{"name": "Posters", "stage": "testing"}])
         self.assertIn("no tracking check", self.build())
+        self.write("channels.json", [{"name": "Posters", "stage": "testing", "tracking_checked_on": "2031-05-12"}])
+        self.assertIn("no tracking check", self.build())
+        for day in ("2031-05-11", "2031-05-18"):
+            self.write(f"snapshots/{day}.json", week(day, spend=0))
+        self.assertNotIn("no tracking check", self.build())
 
     def test_a_snapshot_with_missing_or_bad_numbers_is_refused(self):
         for bad in ({"visits": None}, {"orders": "ten"}, {"spend": -1}, {"spend": True}):

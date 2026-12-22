@@ -1,5 +1,6 @@
 """Build the weekly review page: one HTML file, no scripts, nothing loaded from outside."""
 import datetime
+import math
 from html import escape
 from pathlib import Path
 
@@ -11,7 +12,7 @@ WEEKS_SHOWN = 8
 
 
 def is_count(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
 
 
 def load_weeks(folder, steps, channels):
@@ -19,8 +20,13 @@ def load_weeks(folder, steps, channels):
     weeks, found = [], []
     for path in sorted((Path(folder) / "snapshots").glob("*.json")):
         week = company.read_json(path)
+        if not isinstance(week, dict) or not company.is_list_of(dict, week.get("channels") or []):
+            found.append(f"{path.name}: this is not a snapshot. See starter/snapshot.json")
+            continue
         if not is_date(week.get("week_ending")):
             found.append(f"{path.name}: week_ending is not a date like 2031-04-06")
+        elif path.stem != week["week_ending"]:
+            found.append(f"{path.name}: the file name and week_ending ({week['week_ending']}) do not match")
         rows = week.get("channels") or []
         names = [row.get("name") for row in rows]
         if not rows:
@@ -28,14 +34,12 @@ def load_weeks(folder, steps, channels):
         found += [f"{path.name}: {name} is in it twice" for name in channels if names.count(name) > 1]
         for row in rows:
             name = row.get("name")
-            if name not in channels:
+            if name not in list(channels):
                 found.append(f"{path.name}: {name} is not in channels.json")
             for key in ["spend"] + [step["key"] for step in steps]:
                 if not is_count(row.get(key)):
                     found.append(f"{path.name}: {name} needs a number for {key}")
         weeks.append(week)
-    days = [week.get("week_ending") for week in weeks]
-    found += [f"Two snapshots are for the week ending {day}" for day in sorted({d for d in days if d and days.count(d) > 1})]
     if found:
         raise Refused("The page was not built. Fix the snapshots first:", found)
     if not weeks:
@@ -93,8 +97,11 @@ def lesson_cards(entries):
 
 
 def tiles(week, before, first, last, sign):
+    ending = [datetime.date.fromisoformat(w["week_ending"]) for w in (week, before) if w]
+    when = "the week before" if before and (ending[0] - ending[1]).days == 7 else "in the last snapshot"
+
     def tile(label, now, then):
-        was = f"{then} the week before" if then is not None else "first week"
+        was = f"{then} {when}" if then is not None else "first week"
         return f'<div><p>{escape(label)}</p><strong>{now}</strong><small>{was}</small></div>'
 
     def price(w):
@@ -165,7 +172,7 @@ def untracked(weeks, channels):
 
 def build(folder, today=None):
     about, today = company.load(folder), company.today_for(folder, today)
-    channels = company.read_json(Path(folder) / "channels.json")
+    channels = company.load_channels(folder)
     steps, sign = about["funnel"], escape(about["currency"])
     weeks = load_weeks(folder, steps, {channel["name"] for channel in channels})
     entries = changelog.load(folder)

@@ -41,14 +41,56 @@ class WordCheck(FolderTest):
         self.assertTrue(result.failed)
         self.assertEqual(result.hits[0].line, 2)
 
-    def test_words_in_separate_html_blocks_are_not_joined(self):
-        self.assertFalse(self.check("<p>world</p><p>class</p>", "ad.html").failed)
+    def test_a_phrase_split_over_lines_is_still_found(self):
+        for name, text in (
+            ("ad.svg", '<svg><text y="1">world</text><text y="2">class</text></svg>'),
+            ("ad.svg", '<svg><text><tspan x="0" dy="9">world</tspan><tspan x="0" dy="9">class</tspan></text></svg>'),
+            ("ad.html", "<p>world<br>class</p>"),
+            ("ad.html", "<p>world<br/>class</p>"),
+        ):
+            with self.subTest(text):
+                self.assertTrue(self.check(text, name).failed)
+
+    def test_markdown_marks_cannot_hide_a_word(self):
+        for text in ("_world class_ bread", "world *class*", "**world** **class**", "wor**ld** class",
+                     "[world](x.html) class", "> world\n> class", "wor<b>ld</b> class"):
+            with self.subTest(text):
+                self.assertTrue(self.check(text, "ad.md").failed)
+
+    def test_unusual_characters_cannot_hide_a_word(self):
+        self.write("words.json", {"never": [{"word": "guilt-free"}, {"word": "caf\u00e9"}, {"word": "baker's best"}]})
+        for text in ("guilt\u2010free", "guilt\u2013free", "gui\u200blt-free", "gui\u00adlt-free",
+                     "\uff47uilt-free", "cafe\u0301", "baker\u2019s best"):
+            with self.subTest(ascii(text)):
+                self.write("ads/ad.txt", text)
+                self.assertTrue(wordcheck.check(self.folder / "words.json", [self.folder / "ads"]).failed)
+
+    def test_page_description_and_button_values_are_copy(self):
+        for text in ('<meta name="description" content="world class">', '<input value="world class">'):
+            with self.subTest(text):
+                self.assertTrue(self.check(text, "ad.html").failed)
+
+    def test_a_word_list_in_the_wrong_shape_is_refused(self):
+        for bad in ([], {"never": "artisan"}, {"never": [5]}, {"never": [{"word": 5}]},
+                    {"never": [{"word": "a", "also": "b"}]}, {"Never": [{"word": "a"}], "careful": [{"word": "b"}]}):
+            with self.subTest(bad), self.assertRaises(Refused):
+                self.write("words.json", bad)
+                self.write("ads/ad.txt", "x")
+                wordcheck.check(self.folder / "words.json", [self.folder / "ads"])
+
+    def test_a_word_can_be_listed_without_extras(self):
+        self.write("words.json", {"never": ["artisan"]})
+        self.assertTrue(self.check_only("Artisan loaf").failed)
+
+    def check_only(self, text):
+        self.write("ads/ad.txt", text)
+        return wordcheck.check(self.folder / "words.json", [self.folder / "ads"])
 
     def test_alt_text_is_copy_but_styles_and_comments_are_not(self):
         self.assertTrue(self.check('<img alt="world class loaf">', "ad.html").failed)
         self.assertFalse(self.check("<style>/* world class */</style><!-- world class -->", "ad.html").failed)
 
-    def test_curly_quotes_and_odd_spaces_match(self):
+    def test_odd_spaces_match(self):
         self.assertTrue(self.check("world\u00a0class").failed)
 
     def test_nothing_to_read_is_refused_not_passed(self):

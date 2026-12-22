@@ -12,7 +12,7 @@
 |---|---|
 | | |
 
-## What earlier rounds taught us
+## Lessons to use this time
 
 -
 

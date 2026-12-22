@@ -39,7 +39,7 @@ python3 growth.py add example starter/change.json
 ```
 
 - A change needs an expected result, a check date, and an approver who is on the company's list.
-- It cannot be closed before its check date without a reason, or closed at all without a real result.
+- It cannot be closed before its check date without a reason, or closed at all without a result written down.
 - Two ad concepts may match on one of four choices at most: angle, format, look and opening.
 - Ad copy fails if it uses a word from the company's own "never" list.
 - The weekly page warns you if a channel spent money before its tracking was checked.
@@ -56,9 +56,9 @@ python3 growth.py new my-company
 ```
 
 1. Fill in `company.json`: who can approve, and the steps of your funnel. The last step should show that people came back.
-2. Put the words you never want in your ads in `words.json`.
+2. Put the words you never want in your ads in `words.json`. List each form of a word, because only whole words match.
 3. Follow [the channel playbook](playbooks/add-a-channel.md) for your first channel.
-4. Each week, follow [the weekly review](playbooks/weekly-review.md).
+4. Each week, follow [the weekly review](playbooks/weekly-review.md). It has the command to close a change with its result.
 
 Keep your copy in a private repo once it holds real numbers.
 
@@ -68,6 +68,7 @@ You can do every step by hand. To use agents, start them in this folder. The rul
 
 - It does not connect to ad accounts. You or your agent bring the numbers in as one small file a week.
 - It checks that an approver's name is on the list. It cannot prove that the person said yes.
+- It checks that an expected result is written down, not that it is a good one. Ask for a number.
 - It does not tell you if a result is statistically sound. Small tests stay small, and the log should say so.
 
 ## Tests

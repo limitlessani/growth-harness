@@ -6,7 +6,7 @@ Crumbwick posts bread that is baked halfway. You finish it in your own oven. A f
 
 ## The loop, in order
 
-1. [Channel brief](channels/local-newsletters.md): why local newsletters, and what would make us stop.
+1. [Channel brief](channels/local-newsletters.md): why we picked local newsletters, and the result that ends the test.
 2. [Grid of 12 concepts](rounds/2031-02-newsletter-ads/grid.md), then [Odette's picks](rounds/2031-02-newsletter-ads/picks.md).
 3. Boards for three, and builds for two: [Put the oven on](rounds/2031-02-newsletter-ads/build/C01-put-the-oven-on.svg) and [Six days late](rounds/2031-02-newsletter-ads/build/C07-six-days-late.svg).
 4. [Handoff](rounds/2031-02-newsletter-ads/handoff.md) with the checks and the launch entry.

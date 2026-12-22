@@ -1,7 +1,7 @@
 [
   {
-    "id": "2031-02-24-referral-loaf",
-    "date": "2031-02-24",
+    "id": "2031-03-03-referral-loaf",
+    "date": "2031-03-03",
     "area": "Referral cards",
     "what": "Give the friend a free loaf instead of $5 off",
     "why": "Customers told us that handing over a loaf is easier than explaining a code.",
@@ -43,7 +43,7 @@
     "status": "closed",
     "actual": "44 first boxes, but only 5 of the 44 buyers ordered a second one (11%). The full price buyers were at 9 of 26 (35%) after the same number of days. With the $528 of discounts, each buyer who came back cost $178, against $40 at full price.",
     "decision": "stop",
-    "learned": "Most people who used the code did not come back. Judge an offer on second boxes, and count the discount as spend.",
+    "learned": "Most people who used the code did not come back. From now on we judge an offer on second boxes, and count the discount as spend. The spend on the weekly page left it out this time.",
     "decided_by": "Odette Marrow",
     "closed_on": "2031-04-07"
   },

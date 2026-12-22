@@ -3,6 +3,7 @@
 "never" words fail the check. "careful" words are shown so a person can look.
 """
 import re
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
@@ -11,10 +12,13 @@ from . import company
 from .company import Refused
 
 READS = {".txt", ".md", ".html", ".htm", ".svg"}
-INLINE = {"a", "abbr", "b", "em", "i", "mark", "small", "span", "strong", "sub", "sup", "tspan", "u", "wbr"}
-SEEN_BY_READERS = {"alt", "title", "aria-label", "placeholder"}
-SAME = {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u00a0": " ", "\u2011": "-"}
-BREAK = "\0"  # stops a phrase from matching across two separate blocks
+INLINE = {"a", "abbr", "b", "code", "del", "em", "font", "i", "ins", "mark", "q", "s", "small", "span", "strong", "sub",
+          "sup", "textpath", "tspan", "u", "wbr"}
+MOVES_TEXT = {"x", "y", "dy"}  # a tspan with one of these starts a new line
+SEEN_BY_READERS = {"alt", "title", "aria-label", "placeholder", "content", "value"}
+SAME = {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2010": "-", "\u2013": "-", "\u2212": "-"}
+BREAK = " "  # a phrase that runs over two lines or blocks still counts
+MARKDOWN = re.compile(r"</?[a-zA-Z][^>]*>|[*~`\[]|\]\([^)]*\)|\]|(?<![^\W_])_+|_+(?![^\W_])|^[ \t]*>+", re.MULTILINE)
 
 
 class Hit(NamedTuple):
@@ -40,19 +44,19 @@ class PageText(HTMLParser):
 
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
-        self.text, self.lines, self.hidden = "", [], 0
+        self.text, self.lines, self.hidden = [], [], 0
         self.feed(source)
         self.close()
 
     def put(self, text):
         line = self.getpos()[0]
         for char in text:
-            self.text += char
+            self.text.append(char)
             self.lines.append(line)
             line += char == "\n"
 
     def handle_starttag(self, tag, attrs):
-        if tag not in INLINE:
+        if tag not in INLINE or (tag == "tspan" and MOVES_TEXT & {name for name, _ in attrs}):
             self.put(BREAK)
         self.hidden += tag in ("style", "script")
         for name, value in attrs:
@@ -73,32 +77,51 @@ class PageText(HTMLParser):
             self.put(data)
 
 
+def plain(text):
+    """One spelling for each character: straight quotes, no accents joined on, nothing invisible."""
+    text = unicodedata.normalize("NFKD", text)
+    return "".join(SAME.get(char, char) for char in text if unicodedata.category(char) != "Cf")
+
+
 def read(path):
-    source = path.read_text(encoding="utf-8")
-    if path.suffix.lower() in {".html", ".htm", ".svg"}:
+    """Give back the text to search, and the line number of each character in it."""
+    source, kind = path.read_text(encoding="utf-8-sig"), path.suffix.lower()
+    if kind in {".html", ".htm", ".svg"}:
         page = PageText(source)
-        text, lines = page.text, page.lines
+        chars, lines = page.text, page.lines
     else:
-        text, lines, line = source, [], 1
-        for char in source:
-            lines.append(line)
+        skip = set()
+        if kind == ".md":
+            skip = {i for mark in MARKDOWN.finditer(source) for i in range(*mark.span())}
+        chars, lines, line = [], [], 1
+        for i, char in enumerate(source):
+            if i not in skip:
+                chars.append(char)
+                lines.append(line)
             line += char == "\n"
-    return "".join(SAME.get(char, char) for char in text), lines
+    chars = [plain(char) for char in chars]
+    return "".join(chars), [line for char, line in zip(chars, lines) for _ in char]
 
 
 def pattern(phrase):
-    words = r"\s+".join(re.escape(word) for word in phrase.split())
+    words = r"\s+".join(re.escape(word) for word in plain(phrase).split())
     return re.compile(rf"(?<!\w){words}(?!\w)", re.IGNORECASE)
 
 
 def load_rules(words_file):
     listed, rules = company.read_json(words_file), []
+    if not isinstance(listed, dict) or set(listed) - {"never", "careful"}:
+        raise Refused(f"{words_file} must hold two lists: never and careful. See starter/words.json")
     for level in ("never", "careful"):
+        if not isinstance(listed.get(level, []), list):
+            raise Refused(f"{words_file}: {level} must be a list")
         for rule in listed.get(level, []):
-            for phrase in [rule.get("word", "")] + rule.get("also", []):
-                if not phrase.strip():
-                    raise Refused(f"{words_file} has an empty word under {level}")
-                rules.append((level, pattern(phrase), rule.get("instead", "")))
+            rule = {"word": rule} if isinstance(rule, str) else rule
+            also = rule.get("also", []) if isinstance(rule, dict) else None
+            if not isinstance(also, list) or not all(map(company.is_text, [rule.get("word")] + also)):
+                raise Refused(f"{words_file}: every entry under {level} needs a word, and also must be a list of words")
+            for phrase in [rule["word"]] + also:
+                rules.append((level, pattern(phrase), str(rule.get("instead", ""))))
     if not rules:
         raise Refused(f"{words_file} has no words in it, so there is nothing to check against")
     return rules

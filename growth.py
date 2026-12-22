@@ -115,7 +115,11 @@ def main():
         return args.run(args) or 0
     except Refused as refused:
         print(refused, file=sys.stderr)
-        return 1
+    except UnicodeError as error:
+        print(f"A file holds text I cannot read or write. Save it as UTF-8. ({error.reason})", file=sys.stderr)
+    except OSError as error:
+        print(f"Could not use {error.filename}: {error.strerror}", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

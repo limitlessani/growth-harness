@@ -1,4 +1,5 @@
 """Check that a concept grid really holds different ideas, not one idea ten times."""
+import re
 from itertools import combinations
 from pathlib import Path
 
@@ -10,21 +11,23 @@ MOST_SHARED = 1
 
 
 def cells(line):
-    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+    return [cell.strip().replace("\\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
 
 def read(path):
     """Read the first Markdown table that has an id column and all four axes."""
     if not Path(path).is_file():
         raise Refused(f"There is no file at {path}")
-    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
     for start, line in enumerate(lines):
         head = [cell.lower() for cell in cells(line)]
         if line.strip().startswith("|") and {"id", *AXES} <= set(head):
             rows = []
-            for row in lines[start + 2:]:
+            for row in lines[start + 1:]:
                 if not row.strip().startswith("|"):
                     break
+                if set("".join(cells(row))) <= set("-: ") and "-" in row:
+                    continue
                 rows.append(dict(zip(head, cells(row))))
             return rows
     raise Refused(f"{path} has no table with the columns id, {', '.join(AXES)}")
@@ -36,9 +39,9 @@ def check(path):
         problems.append(f"There are {len(rows)} concepts. Write at least {MINIMUM}")
     seen = set()
     for number, row in enumerate(rows, 1):
-        if not row["id"] or row["id"] in seen:
+        if not row["id"] or row["id"].lower() in seen:
             problems.append(f"Row {number}: the id is empty or used twice ({row['id']})")
-        seen.add(row["id"])
+        seen.add(row["id"].lower())
         problems += [f"{row['id']}: {axis} is empty" for axis in AXES if not row.get(axis)]
     for one, two in combinations(rows, 2):
         same = [axis for axis in AXES if row_value(one, axis) and row_value(one, axis) == row_value(two, axis)]
@@ -48,4 +51,5 @@ def check(path):
 
 
 def row_value(row, axis):
-    return row.get(axis, "").lower()
+    """The choice without case, spacing or marks, so "**The moment**." equals "the moment"."""
+    return re.sub(r"[\W_]+", " ", row.get(axis, "")).strip().lower()

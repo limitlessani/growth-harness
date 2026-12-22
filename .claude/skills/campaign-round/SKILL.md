@@ -1,9 +1,9 @@
 ---
 name: campaign-round
-description: Make a set of ads for one channel, from a short request to finished files ready to launch. Writes a brief, 10 or more concepts that really differ, storyboards for the ones the person picks, the ads, the checks and a handoff. Use when someone asks for new ads, new concepts, or more variations for a channel.
+description: Make a set of ads for one channel, from a short request to finished files ready to launch. Writes a brief, 10 or more concepts that really differ, storyboards for the ones the person picks, the ads, the checks and a handoff. Use it when a channel needs new ads or fresh ideas.
 ---
 
-# Campaign round
+# Make a round of ads
 
 The person chooses. You do the work between the choices. Stop at each **Person** step and wait.
 
@@ -11,13 +11,13 @@ Set up `<company>/rounds/<year-month>-<name>/`. Copy the files from `templates/`
 
 ## 1. Brief
 
-Fill in `brief.md` from the request, the channel brief and the change log. Read what earlier rounds and closed changes taught. Ask the person only what the files do not answer, all in one go.
+Fill in `brief.md` from the request, the channel brief and the change log. Read what earlier rounds and closed changes taught. If something is still missing, put all your questions to the person in one message.
 
 Under "What we can say", list each claim with its proof. A claim with no proof stays out of the ads.
 
 ## 2. Grid
 
-Write at least 10 concepts in `grid.md`. Every concept makes four choices:
+Fill `grid.md` with 10 concepts or more. Every concept makes four choices:
 
 - **angle**: what the ad is about, such as a worry, a comparison or how it works
 - **format**: how it is told, such as a list, a letter or one big drawing
@@ -42,7 +42,7 @@ Show the boards next to each other. Record in `picks.md` which ones get built.
 
 ## 6. Build
 
-Put the finished files in `build/`. Start each ad from its own board, not from a copy of the last ad. Otherwise they drift back to one layout.
+Put the finished files in `build/`. Start each ad from its own board, not from a copy of the last ad. Copying makes them all look related.
 
 ## 7. Checks
 

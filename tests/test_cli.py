@@ -55,6 +55,20 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(dash.returncode, 0, dash.stderr)
         self.assertTrue((mine / "dashboard.html").exists())
 
+    def test_grid_command_fails_on_a_grid_that_is_not_ready(self):
+        blank = ROOT / ".claude/skills/campaign-round/templates/grid.md"
+        self.assertEqual(run("grid", blank).returncode, 1)
+
+    def test_a_file_it_cannot_read_gives_a_message_not_a_crash(self):
+        photo = self.tmp / "photo.txt"
+        photo.write_bytes(b"\xff\xfe\x00\x89")
+        for args in (("copy", self.example, photo), ("grid", photo), ("add", self.example, photo),
+                     ("add", self.example, self.tmp)):
+            with self.subTest(args[0]):
+                result = run(*args)
+                self.assertEqual(result.returncode, 1)
+                self.assertNotIn("Traceback", result.stderr)
+
     def test_copy_command_fails_on_a_banned_word(self):
         ad = self.tmp / "ad.txt"
         ad.write_text("Artisan bread")
@@ -72,7 +86,7 @@ class TheExample(unittest.TestCase):
                          dashboard.build(self.folder))
 
     def test_grid_and_ads_pass_their_checks(self):
-        campaign = next((self.folder / "rounds").iterdir())
+        campaign = next(self.folder.glob("rounds/*/grid.md")).parent
         self.assertEqual(grid.check(campaign / "grid.md"), [])
         result = run("copy", self.folder, campaign / "build")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

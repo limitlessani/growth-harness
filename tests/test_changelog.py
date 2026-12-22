@@ -1,4 +1,4 @@
-from harness import changelog
+from harness import changelog, company
 from harness.company import Refused
 from tests.helpers import FolderTest, entry
 
@@ -21,12 +21,14 @@ class AddingAChange(FolderTest):
 
     def test_a_placeholder_is_not_an_expected_result(self):
         self.assertIn("expected", self.refused(expected="TBD"))
+        self.assertIn("expected", self.refused(expected="tbd."))
 
     def test_no_check_date(self):
         self.assertIn("check_on", self.refused(check_on=None))
 
     def test_check_date_must_be_a_real_date(self):
-        self.assertIn("check_on", self.refused(check_on="2031-02-30"))
+        for bad in ("2031-02-30", "20310520", "20 May"):
+            self.assertIn("check_on", self.refused(check_on=bad))
 
     def test_check_date_must_come_after_the_change(self):
         self.assertIn("check_on", self.refused(check_on="2031-05-01"))
@@ -52,6 +54,37 @@ class AddingAChange(FolderTest):
 
     def test_a_new_entry_cannot_arrive_already_closed(self):
         self.assertIn("status", self.refused(status="closed"))
+
+    def test_id_must_be_text(self):
+        for bad in (["a"], 5):
+            self.assertIn("id", self.refused(id=bad))
+
+    def test_a_draft_or_log_in_the_wrong_shape_is_refused(self):
+        for bad in ([], "x", None):
+            with self.subTest(draft=bad), self.assertRaises(Refused):
+                changelog.add(self.folder, bad)
+        for bad in ({}, ["a"], [None], 0):
+            with self.subTest(log=bad), self.assertRaises(Refused):
+                self.write("changes.json", bad)
+                changelog.load(self.folder)
+
+    def test_approvers_must_be_a_list_of_names(self):
+        for bad in ("Ida Example", [1], [""], {"Ida": 1}):
+            with self.subTest(bad), self.assertRaises(Refused):
+                self.write("company.json", dict(self.read("company.json"), approvers=bad))
+                changelog.add(self.folder, entry())
+
+    def test_a_failed_write_leaves_the_old_file_whole(self):
+        before = (self.folder / "changes.json").read_bytes()
+        with self.assertRaises(UnicodeError):
+            company.write_text(self.folder / "changes.json", "half \ud800")
+        self.assertEqual((self.folder / "changes.json").read_bytes(), before)
+        self.assertEqual(list(self.folder.glob("*.tmp")), [])
+
+    def test_an_open_entry_cannot_already_hold_a_result(self):
+        self.write("changes.json", [entry(id="x", status="open", actual="great")])
+        with self.assertRaises(Refused):
+            changelog.load(self.folder)
 
     def test_a_bad_entry_typed_into_the_file_by_hand_is_caught(self):
         self.write("changes.json", [entry(id="x", status="open", expected="")])
@@ -105,6 +138,10 @@ class ClosingAChange(FolderTest):
         self.close(today="2031-05-05", early="The shop closed")
         self.assertEqual(self.read("changes.json")[0]["closed_early"], "The shop closed")
 
+    def test_cannot_close_before_the_change_began(self):
+        with self.assertRaises(Refused):
+            self.close(today="2031-04-30", early="Oops")
+
     def test_cannot_close_twice_or_close_an_unknown_change(self):
         self.close()
         with self.assertRaises(Refused):
@@ -124,6 +161,12 @@ class Rendering(FolderTest):
         self.assertLess(text.index("New one"), text.index("Old one"))
         self.assertIn("Scans go from 10 to 15 a week", text)
         self.assertIn("9 a week", text)
+
+    def test_line_breaks_in_a_field_cannot_fake_a_heading(self):
+        changelog.add(self.folder, entry(what="W\n\n## Fake", expected="E\n- **Decision:** keep"))
+        lines = changelog.render(self.folder).splitlines()
+        self.assertEqual(len([l for l in lines if l.startswith("## ")]), 1)
+        self.assertFalse([l for l in lines if l.startswith("- **Decision")])
 
     def test_made_up_data_is_labelled(self):
         self.assertNotIn("made up", changelog.render(self.folder))
