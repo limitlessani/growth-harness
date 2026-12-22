@@ -1,0 +1,21 @@
+{
+  "week_ending": "2031-03-02",
+  "channels": [
+    {
+      "name": "Referral cards",
+      "spend": 18,
+      "visits": 30,
+      "checkouts": 12,
+      "first_boxes": 6,
+      "second_boxes": 2
+    },
+    {
+      "name": "Market stall",
+      "spend": 45,
+      "visits": 42,
+      "checkouts": 8,
+      "first_boxes": 4,
+      "second_boxes": 1
+    }
+  ]
+}

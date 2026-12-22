@@ -1,0 +1,17 @@
+{
+  "never": [
+    {
+      "word": "world class",
+      "also": [
+        "best in class"
+      ],
+      "instead": "say what it does"
+    }
+  ],
+  "careful": [
+    {
+      "word": "free",
+      "instead": "say what is free and for how long"
+    }
+  ]
+}

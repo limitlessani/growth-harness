@@ -1,0 +1,72 @@
+[
+  {
+    "id": "2031-02-24-referral-loaf",
+    "date": "2031-02-24",
+    "area": "Referral cards",
+    "what": "Give the friend a free loaf instead of $5 off",
+    "why": "Customers told us that handing over a loaf is easier than explaining a code.",
+    "expected": "Friends order 9 first boxes a week, up from 6",
+    "check_on": "2031-03-24",
+    "approved_by": "Odette Marrow",
+    "status": "closed",
+    "actual": "9 first boxes a week on average from 3 to 23 March (8, 9, 10)",
+    "decision": "keep",
+    "learned": "A loaf got more friends to order than $5 off did. We keep the loaf.",
+    "decided_by": "Odette Marrow",
+    "closed_on": "2031-03-24"
+  },
+  {
+    "id": "2031-03-03-newsletter-launch",
+    "date": "2031-03-03",
+    "area": "Local newsletters",
+    "what": "Start two ads in three local newsletters",
+    "why": "Readers already plan their weekends around these emails. We have no way to reach people who do not know a customer.",
+    "expected": "At least 24 first boxes in two weeks, for $15 or less each",
+    "check_on": "2031-03-17",
+    "approved_by": "Odette Marrow",
+    "status": "closed",
+    "actual": "26 first boxes for $360, so $13.85 each. The oven ad brought 17 and the lost box ad 9.",
+    "decision": "keep",
+    "learned": "The ad that shows what the reader does (put the oven on) beat the one that answers a worry. The numbers are small, so we use this as a lead and test it again.",
+    "decided_by": "Odette Marrow",
+    "closed_on": "2031-03-17"
+  },
+  {
+    "id": "2031-03-17-half-price-code",
+    "date": "2031-03-17",
+    "area": "Local newsletters",
+    "what": "Add a half price code to the oven ad",
+    "why": "Many readers start checkout and leave at the price. A cheaper first box may get them to try it.",
+    "expected": "At least 36 first boxes in two weeks, and at least 1 in 4 of those buyers order a second box by 6 April",
+    "check_on": "2031-04-07",
+    "approved_by": "Odette Marrow",
+    "status": "closed",
+    "actual": "44 first boxes, but only 5 of the 44 buyers ordered a second one (11%). The full price buyers were at 9 of 26 (35%) after the same number of days. With the $528 of discounts, each buyer who came back cost $178, against $40 at full price.",
+    "decision": "stop",
+    "learned": "Most people who used the code did not come back. Judge an offer on second boxes, and count the discount as spend.",
+    "decided_by": "Odette Marrow",
+    "closed_on": "2031-04-07"
+  },
+  {
+    "id": "2031-03-17-link-on-bag",
+    "date": "2031-03-17",
+    "area": "Market stall",
+    "what": "Print the order link on the paper bag, not only on the table sign",
+    "why": "People read the bag at home. They only see the sign while they are paying.",
+    "expected": "60 visits a week from the stall, up from about 40",
+    "check_on": "2031-04-07",
+    "approved_by": "Odette Marrow",
+    "status": "open"
+  },
+  {
+    "id": "2031-04-07-oven-ad-full-price",
+    "date": "2031-04-07",
+    "area": "Local newsletters",
+    "what": "Run the oven ad again at full price, with a line about what comes in the second box",
+    "why": "The oven ad did best at full price. The half price test showed that the second box is what counts.",
+    "expected": "At least 26 first boxes in two weeks, and at least 9 of those buyers order a second box by 27 April",
+    "check_on": "2031-04-28",
+    "approved_by": "Odette Marrow",
+    "status": "open"
+  }
+]

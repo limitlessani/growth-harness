@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumbwick: weekly review</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f5; --card: #ffffff; --ink: #17211d; --soft: #56635d; --line: #dbe2de;
+  --bar: #257de0; --due: #9a4b00; --due-bg: #fff3e2; --bad: #b3261e; --good: #0a6b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101513; --card: #191f1c; --ink: #e9efec; --soft: #a3b0aa; --line: #2d3632;
+    --bar: #338ced; --due: #ffb868; --due-bg: #2e2316; --bad: #ff8f86; --good: #6fd39c;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 32px; }
+main { padding-bottom: 48px; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 19px; margin-bottom: 10px; }
+h3 { font-size: 16px; line-height: 1.35; }
+section { margin-top: 32px; min-width: 0; }
+ul, ol { list-style: none; padding: 0; }
+.when, .note, .where, .empty, small { color: var(--soft); font-size: 14px; }
+.note { margin: -6px 0 12px; }
+.alert { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-weight: 600; }
+.alert.bad { color: var(--bad); border-color: currentColor; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.cards li, .lessons li, .tiles div, .pair section, table { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.cards li, .lessons li { padding: 16px; }
+.cards b { display: block; color: var(--soft); font-size: 13px; margin-top: 8px; }
+.tag { font-size: 13px; font-weight: 700; color: var(--soft); }
+.due .cards li { background: var(--due-bg); border-color: var(--due); }
+.due .tag { color: var(--due); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tiles div { padding: 14px 16px; }
+.tiles p { font-size: 14px; }
+.tiles strong { display: block; font-size: 28px; line-height: 1.3; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair section { padding: 18px; }
+.funnel li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 14px; }
+.funnel i { grid-column: 1 / -1; height: 14px; min-width: 2px; background: var(--bar); border-radius: 0 4px 4px 0; }
+.funnel small { grid-column: 1 / -1; }
+figure + figure { margin-top: 20px; }
+figcaption { font-size: 14px; margin-bottom: 6px; }
+.trend { display: flex; gap: 8px; align-items: flex-end; }
+.trend li { flex: 1; text-align: center; min-width: 0; }
+.trend b { display: block; font-size: 13px; }
+.trend i { display: block; max-width: 44px; margin: 0 auto; background: var(--bar); border-radius: 4px 4px 0 0; }
+.trend small { display: block; border-top: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+thead th { color: var(--soft); font-weight: 600; font-size: 13px; }
+tbody th, tbody td { border-top: 1px solid var(--line); }
+
+.lessons { display: grid; gap: 12px; }
+.lessons .keep .tag { color: var(--good); }
+.lessons .stop .tag { color: var(--bad); }
+.tag::first-letter { text-transform: uppercase; }
+dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin-top: 10px; }
+dt { color: var(--soft); font-size: 14px; }
+dd { max-width: 75ch; }
+.learned { font-weight: 600; }
+
+@media (max-width: 760px) {
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .pair section + section { margin-top: 0; }
+  .trend { gap: 3px; }
+  .trend small { font-size: 11px; }
+  thead { display: none; }
+  table, tbody, tr, tbody th, tbody td { display: block; }
+  tr { padding: 12px 0; }
+  tr + tr { border-top: 1px solid var(--line); }
+  tbody th, tbody td { border: 0; padding: 3px 16px; }
+  tbody th { font-size: 16px; }
+  tbody td { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  tbody td::before { content: attr(data-label); color: var(--soft); }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd + dt { margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+<header><h1>Crumbwick</h1><p>Bread by post, baked halfway. You finish it in your own oven.</p><p class="when">Weekly review on 2031-04-07, for the week ending 2031-04-06</p></header>
+<main>
+<p class="alert">This company and every number on this page are made up.</p>
+<section class="due"><h2>Changes to check now</h2><ul class="cards"><li><p class="tag">due today</p><h3>Print the order link on the paper bag, not only on the table sign</h3><p class="where">Market stall, since 2031-03-17</p><p><b>Expected</b> 60 visits a week from the stall, up from about 40</p></li></ul></section>
+<section class=""><h2>The week</h2><div class="tiles"><div><p>Spend</p><strong>$78</strong><small>$255 the week before</small></div><div><p>First boxes</p><strong>18</strong><small>36 the week before</small></div><div><p>Spend per first box</p><strong>$4.33</strong><small>$7.08 the week before</small></div><div><p>Second boxes</p><strong>10</strong><small>9 the week before</small></div></div></section>
+<div class="pair">
+<section class=""><h2>Funnel</h2><p class="note">What happened this week. These are not the same people at each step.</p><ol class="funnel"><li><span>Visits</span><strong>172</strong><i style="width:100.0%"></i><small></small></li><li><span>Started checkout</span><strong>35</strong><i style="width:20.3%"></i><small>20% of the step above</small></li><li><span>First boxes</span><strong>18</strong><i style="width:10.5%"></i><small>51% of the step above</small></li><li><span>Second boxes</span><strong>10</strong><i style="width:5.8%"></i><small>56% of the step above</small></li></ol></section>
+<section class=""><h2>Trend</h2><figure><figcaption>First boxes, by week ending</figcaption><ol class="trend"><li title="Week ending 2031-03-02: 10"><b>10</b><i style="height:27.0px"></i><small>03-02</small></li><li title="Week ending 2031-03-09: 23"><b>23</b><i style="height:62.2px"></i><small>03-09</small></li><li title="Week ending 2031-03-16: 27"><b>27</b><i style="height:73.0px"></i><small>03-16</small></li><li title="Week ending 2031-03-23: 37"><b>37</b><i style="height:100.0px"></i><small>03-23</small></li><li title="Week ending 2031-03-30: 36"><b>36</b><i style="height:97.3px"></i><small>03-30</small></li><li title="Week ending 2031-04-06: 18"><b>18</b><i style="height:48.6px"></i><small>04-06</small></li></ol></figure><figure><figcaption>Second boxes, by week ending</figcaption><ol class="trend"><li title="Week ending 2031-03-02: 3"><b>3</b><i style="height:25.0px"></i><small>03-02</small></li><li title="Week ending 2031-03-09: 3"><b>3</b><i style="height:25.0px"></i><small>03-09</small></li><li title="Week ending 2031-03-16: 7"><b>7</b><i style="height:58.3px"></i><small>03-16</small></li><li title="Week ending 2031-03-23: 12"><b>12</b><i style="height:100.0px"></i><small>03-23</small></li><li title="Week ending 2031-03-30: 9"><b>9</b><i style="height:75.0px"></i><small>03-30</small></li><li title="Week ending 2031-04-06: 10"><b>10</b><i style="height:83.3px"></i><small>04-06</small></li></ol></figure></section>
+</div>
+<section class=""><h2>Channels</h2><table><thead><tr><th scope="col">Channel</th><th scope="col">Stage</th><th scope="col">Spend</th><th scope="col">Visits</th><th scope="col">Started checkout</th><th scope="col">First boxes</th><th scope="col">Second boxes</th><th scope="col">Spend per first box</th><th scope="col">Next</th></tr></thead><tbody><tr><th scope="row">Referral cards</th><td data-label="Stage">running</td><td data-label="Spend">$33</td><td data-label="Visits">52</td><td data-label="Started checkout">19</td><td data-label="First boxes">11</td><td data-label="Second boxes">5</td><td data-label="Spend per first box">$3.00</td><td data-label="Next">Leave it alone until May</td></tr><tr><th scope="row">Market stall</th><td data-label="Stage">running</td><td data-label="Spend">$45</td><td data-label="Visits">58</td><td data-label="Started checkout">10</td><td data-label="First boxes">5</td><td data-label="Second boxes">2</td><td data-label="Spend per first box">$9.00</td><td data-label="Next">Read the bag sign result</td></tr><tr><th scope="row">Local newsletters</th><td data-label="Stage">testing</td><td data-label="Spend">$0</td><td data-label="Visits">62</td><td data-label="Started checkout">6</td><td data-label="First boxes">2</td><td data-label="Second boxes">3</td><td data-label="Spend per first box">no spend</td><td data-label="Next">Run the oven ad again at full price</td></tr></tbody></table></section>
+<section class=""><h2>What we learned</h2><ul class="lessons"><li class="stop"><p class="tag">stop</p><h3>Add a half price code to the oven ad</h3><p class="where">Local newsletters, decided by Odette Marrow on 2031-04-07</p><dl><dt>Expected</dt><dd>At least 36 first boxes in two weeks, and at least 1 in 4 of those buyers order a second box by 6 April</dd><dt>Happened</dt><dd>44 first boxes, but only 5 of the 44 buyers ordered a second one (11%). The full price buyers were at 9 of 26 (35%) after the same number of days. With the $528 of discounts, each buyer who came back cost $178, against $40 at full price.</dd><dt>Learned</dt><dd class="learned">Most people who used the code did not come back. Judge an offer on second boxes, and count the discount as spend.</dd></dl></li><li class="keep"><p class="tag">keep</p><h3>Give the friend a free loaf instead of $5 off</h3><p class="where">Referral cards, decided by Odette Marrow on 2031-03-24</p><dl><dt>Expected</dt><dd>Friends order 9 first boxes a week, up from 6</dd><dt>Happened</dt><dd>9 first boxes a week on average from 3 to 23 March (8, 9, 10)</dd><dt>Learned</dt><dd class="learned">A loaf got more friends to order than $5 off did. We keep the loaf.</dd></dl></li><li class="keep"><p class="tag">keep</p><h3>Start two ads in three local newsletters</h3><p class="where">Local newsletters, decided by Odette Marrow on 2031-03-17</p><dl><dt>Expected</dt><dd>At least 24 first boxes in two weeks, for $15 or less each</dd><dt>Happened</dt><dd>26 first boxes for $360, so $13.85 each. The oven ad brought 17 and the lost box ad 9.</dd><dt>Learned</dt><dd class="learned">The ad that shows what the reader does (put the oven on) beat the one that answers a worry. The numbers are small, so we use this as a lead and test it again.</dd></dl></li></ul></section>
+<section class=""><h2>Still running</h2><ul class="cards"><li><p class="tag">check on 2031-04-28</p><h3>Run the oven ad again at full price, with a line about what comes in the second box</h3><p class="where">Local newsletters, since 2031-04-07</p><p><b>Expected</b> At least 26 first boxes in two weeks, and at least 9 of those buyers order a second box by 27 April</p></li></ul></section>
+</main>
+</body>
+</html>

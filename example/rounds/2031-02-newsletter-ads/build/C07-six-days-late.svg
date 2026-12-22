@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="We lost a box for six days. Monday: posted. Tuesday: not there. Sunday: found, two streets away. 12 minutes later: bread. Crumbwick bread keeps for 10 days in its box. Order a first box." font-family="system-ui, sans-serif">
+  <rect width="600" height="400" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="599" height="399" fill="none" stroke="#d9d9d9"/>
+  <text x="36" y="68" font-size="38" font-weight="800" fill="#111111">We lost a box for six days.</text>
+  <g font-size="22" fill="#111111">
+    <text x="36" y="126" font-weight="700">Monday</text><text x="250" y="126">Posted.</text>
+    <text x="36" y="168" font-weight="700">Tuesday</text><text x="250" y="168">Not there.</text>
+    <text x="36" y="210" font-weight="700">Sunday</text><text x="250" y="210">Found, two streets away.</text>
+    <text x="36" y="252" font-weight="700" fill="#9a4b12">12 minutes later</text><text x="250" y="252" font-weight="700" fill="#9a4b12">Bread.</text>
+  </g>
+  <g stroke="#e4e4e4"><path d="M36 140H564"/><path d="M36 182H564"/><path d="M36 224H564"/><path d="M36 266H564"/></g>
+  <text x="36" y="302" font-size="19" fill="#444444">Crumbwick bread keeps for 10 days in its box.</text>
+  <rect x="36" y="324" width="206" height="48" fill="#111111"/>
+  <text x="139" y="355" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">Order a first box</text>
+  <path d="M452 372c-9-32 12-54 50-54s59 22 50 54z" fill="#c98445"/>
+  <g stroke="#f6dfbf" stroke-width="4" stroke-linecap="round"><path d="M482 344l10-15"/><path d="M502 342l10-15"/><path d="M522 345l9-14"/></g>
+</svg>

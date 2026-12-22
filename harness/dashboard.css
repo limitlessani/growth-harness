@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f5; --card: #ffffff; --ink: #17211d; --soft: #56635d; --line: #dbe2de;
+  --bar: #257de0; --due: #9a4b00; --due-bg: #fff3e2; --bad: #b3261e; --good: #0a6b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101513; --card: #191f1c; --ink: #e9efec; --soft: #a3b0aa; --line: #2d3632;
+    --bar: #338ced; --due: #ffb868; --due-bg: #2e2316; --bad: #ff8f86; --good: #6fd39c;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 32px; }
+main { padding-bottom: 48px; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 19px; margin-bottom: 10px; }
+h3 { font-size: 16px; line-height: 1.35; }
+section { margin-top: 32px; min-width: 0; }
+ul, ol { list-style: none; padding: 0; }
+.when, .note, .where, .empty, small { color: var(--soft); font-size: 14px; }
+.note { margin: -6px 0 12px; }
+.alert { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-weight: 600; }
+.alert.bad { color: var(--bad); border-color: currentColor; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.cards li, .lessons li, .tiles div, .pair section, table { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.cards li, .lessons li { padding: 16px; }
+.cards b { display: block; color: var(--soft); font-size: 13px; margin-top: 8px; }
+.tag { font-size: 13px; font-weight: 700; color: var(--soft); }
+.due .cards li { background: var(--due-bg); border-color: var(--due); }
+.due .tag { color: var(--due); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tiles div { padding: 14px 16px; }
+.tiles p { font-size: 14px; }
+.tiles strong { display: block; font-size: 28px; line-height: 1.3; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair section { padding: 18px; }
+.funnel li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 14px; }
+.funnel i { grid-column: 1 / -1; height: 14px; min-width: 2px; background: var(--bar); border-radius: 0 4px 4px 0; }
+.funnel small { grid-column: 1 / -1; }
+figure + figure { margin-top: 20px; }
+figcaption { font-size: 14px; margin-bottom: 6px; }
+.trend { display: flex; gap: 8px; align-items: flex-end; }
+.trend li { flex: 1; text-align: center; min-width: 0; }
+.trend b { display: block; font-size: 13px; }
+.trend i { display: block; max-width: 44px; margin: 0 auto; background: var(--bar); border-radius: 4px 4px 0 0; }
+.trend small { display: block; border-top: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+thead th { color: var(--soft); font-weight: 600; font-size: 13px; }
+tbody th, tbody td { border-top: 1px solid var(--line); }
+
+.lessons { display: grid; gap: 12px; }
+.lessons .keep .tag { color: var(--good); }
+.lessons .stop .tag { color: var(--bad); }
+.tag::first-letter { text-transform: uppercase; }
+dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin-top: 10px; }
+dt { color: var(--soft); font-size: 14px; }
+dd { max-width: 75ch; }
+.learned { font-weight: 600; }
+
+@media (max-width: 760px) {
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .pair section + section { margin-top: 0; }
+  .trend { gap: 3px; }
+  .trend small { font-size: 11px; }
+  thead { display: none; }
+  table, tbody, tr, tbody th, tbody td { display: block; }
+  tr { padding: 12px 0; }
+  tr + tr { border-top: 1px solid var(--line); }
+  tbody th, tbody td { border: 0; padding: 3px 16px; }
+  tbody th { font-size: 16px; }
+  tbody td { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  tbody td::before { content: attr(data-label); color: var(--soft); }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd + dt { margin-top: 8px; }
+}

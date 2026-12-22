@@ -1,0 +1,23 @@
+{
+  "name": "Your company",
+  "what": "What you sell, in one line",
+  "currency": "$",
+  "approvers": [
+    "Your name"
+  ],
+  "funnel": [
+    {
+      "key": "visits",
+      "label": "Visits"
+    },
+    {
+      "key": "first_orders",
+      "label": "First orders",
+      "one": "first order"
+    },
+    {
+      "key": "repeat_orders",
+      "label": "Repeat orders"
+    }
+  ]
+}

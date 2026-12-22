@@ -1,0 +1,12 @@
+{
+  "week_ending": "",
+  "channels": [
+    {
+      "name": "Your first channel",
+      "spend": null,
+      "visits": null,
+      "first_orders": null,
+      "repeat_orders": null
+    }
+  ]
+}

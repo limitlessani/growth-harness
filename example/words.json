@@ -1,0 +1,46 @@
+{
+  "never": [
+    {
+      "word": "freshly baked",
+      "also": [
+        "fresh baked",
+        "oven fresh"
+      ],
+      "instead": "the loaf arrives half baked. Say the reader finishes it"
+    },
+    {
+      "word": "artisan",
+      "also": [
+        "artisanal"
+      ],
+      "instead": "say how it is made"
+    },
+    {
+      "word": "guilt-free",
+      "also": [
+        "guilt free"
+      ],
+      "instead": "say nothing about guilt. It is bread"
+    },
+    {
+      "word": "healthy",
+      "also": [
+        "healthier"
+      ],
+      "instead": "list what is in it"
+    }
+  ],
+  "careful": [
+    {
+      "word": "free",
+      "instead": "say what is free, and what the reader has to do for it"
+    },
+    {
+      "word": "half price",
+      "also": [
+        "discount"
+      ],
+      "instead": "only with an approved offer in the change log"
+    }
+  ]
+}

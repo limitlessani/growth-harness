@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Referral cards",
+    "stage": "running",
+    "tracking_checked_on": "2031-01-13",
+    "next": "Leave it alone until May"
+  },
+  {
+    "name": "Market stall",
+    "stage": "running",
+    "tracking_checked_on": "2031-01-20",
+    "next": "Read the bag sign result"
+  },
+  {
+    "name": "Local newsletters",
+    "stage": "testing",
+    "tracking_checked_on": "2031-02-27",
+    "next": "Run the oven ad again at full price"
+  }
+]

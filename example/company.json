@@ -1,0 +1,29 @@
+{
+  "name": "Crumbwick",
+  "what": "Bread by post, baked halfway. You finish it in your own oven.",
+  "made_up": true,
+  "pretend_today": "2031-04-07",
+  "currency": "$",
+  "approvers": [
+    "Odette Marrow"
+  ],
+  "funnel": [
+    {
+      "key": "visits",
+      "label": "Visits"
+    },
+    {
+      "key": "checkouts",
+      "label": "Started checkout"
+    },
+    {
+      "key": "first_boxes",
+      "label": "First boxes",
+      "one": "first box"
+    },
+    {
+      "key": "second_boxes",
+      "label": "Second boxes"
+    }
+  ]
+}
