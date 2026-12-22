@@ -200,5 +200,5 @@ def build(folder, today=None):
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{name}: weekly review</title>\n<style>\n{CSS}</style>\n</head>\n<body>\n"
             f'<header><h1>{name}</h1><p>{escape(about.get("what", ""))}</p>'
-            f'<p class="when">Weekly review on {today}, for the week ending {week["week_ending"]}</p></header>\n'
+            f'<p class="when">Weekly review on {escape(today)}, for the week ending {week["week_ending"]}</p></header>\n'
             f"<main>\n{alerts}\n" + "\n".join(parts) + "\n</main>\n</body>\n</html>\n")

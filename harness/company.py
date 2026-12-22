@@ -52,6 +52,7 @@ def load(folder):
 
 def today_for(folder, asked=None):
     """The day to work from: --today, then the example's pretend day, then the real one."""
-    if asked and not is_date(asked):
-        raise Refused(f"{asked} is not a date like 2031-04-07")
-    return asked or load(folder).get("pretend_today") or datetime.date.today().isoformat()
+    day = asked or load(folder).get("pretend_today") or datetime.date.today().isoformat()
+    if not is_date(day):
+        raise Refused(f"{day} is not a date like 2031-04-07")
+    return day

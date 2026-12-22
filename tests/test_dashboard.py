@@ -41,6 +41,11 @@ class Dashboard(FolderTest):
         changelog.add(self.folder, entry(what="<script>alert(1)</script>"))
         self.assertNotIn("<script>alert", self.build())
 
+    def test_a_pretend_day_that_is_not_a_date_is_refused(self):
+        self.write("company.json", dict(self.read("company.json"), pretend_today="<img onerror=x>"))
+        with self.assertRaises(Refused):
+            self.build(today=None)
+
     def test_page_loads_nothing_from_outside(self):
         page = self.build()
         for text in ("http://", "https://", "src=", "@import", "url("):
