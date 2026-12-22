@@ -23,10 +23,13 @@ def read_json(path):
 
 def write_text(path, text):
     """Write to a side file first, so a failed write cannot leave half a file."""
-    path = Path(path).resolve()
+    path = Path(path)
     side = path.with_name(path.name + ".tmp")
+    if side.is_symlink() or side.exists():
+        side.unlink()
     try:
-        side.write_text(text, encoding="utf-8")
+        with open(side, "x", encoding="utf-8") as file:  # "x" never writes through a link
+            file.write(text)
         os.replace(side, path)
     finally:
         if side.exists():

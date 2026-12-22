@@ -81,13 +81,15 @@ class AddingAChange(FolderTest):
         self.assertEqual((self.folder / "changes.json").read_bytes(), before)
         self.assertEqual(list(self.folder.glob("*.tmp")), [])
 
-    def test_a_linked_file_stays_a_link(self):
-        real, link = self.folder / "real.json", self.folder / "link.json"
-        real.write_text("[]")
-        link.symlink_to(real)
-        company.write_text(link, "[1]")
-        self.assertTrue(link.is_symlink())
-        self.assertEqual(real.read_text(), "[1]")
+    def test_saving_never_writes_through_a_link(self):
+        outside = self.folder / "outside.txt"
+        outside.write_text("mine")
+        for link in ("page.html", "page.html.tmp"):
+            with self.subTest(link):
+                (self.folder / link).symlink_to(outside)
+                company.write_text(self.folder / "page.html", "new")
+                self.assertEqual(outside.read_text(), "mine")
+                self.assertEqual((self.folder / "page.html").read_text(), "new")
 
     def test_an_open_entry_cannot_already_hold_a_result(self):
         self.write("changes.json", [entry(id="x", status="open", actual="great")])
@@ -174,6 +176,8 @@ class Rendering(FolderTest):
         changelog.add(self.folder, entry(what="W\n\n## Fake", expected="E\n- **Decision:** keep"))
         lines = changelog.render(self.folder).splitlines()
         self.assertEqual(len([l for l in lines if l.startswith("## ")]), 1)
+        self.write("company.json", dict(self.read("company.json"), name="A\n## Fake"))
+        self.assertNotIn("## Fake", changelog.render(self.folder).splitlines())
         self.assertFalse([l for l in lines if l.startswith("- **Decision")])
 
     def test_made_up_data_is_labelled(self):

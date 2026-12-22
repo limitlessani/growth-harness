@@ -126,7 +126,7 @@ def newest_first(entries, field="date"):
 
 def render(folder):
     about = company.load(folder)
-    lines = [f"# Change log: {about['name']}", ""]
+    lines = [f"# Change log: {' '.join(about['name'].split())}", ""]
     if about.get("made_up"):
         lines += ["**This company and every number here are made up.**", ""]
     lines += ["This page is written by `growth.py log`. Edit `changes.json`, not this file.", ""]
