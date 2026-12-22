@@ -49,10 +49,10 @@ python3 growth.py grid example/rounds/2031-02-newsletter-ads/grid.md
 python3 growth.py copy example example/rounds/2031-02-newsletter-ads/build
 ```
 
-## Use it for your company
+## Use it for your own project
 
 ```
-python3 growth.py new my-company
+python3 growth.py new my-project
 ```
 
 1. Fill in `company.json`: who can approve, and the steps of your funnel. The last step should show that people came back.
@@ -77,4 +77,6 @@ You can do every step by hand. To use agents, start them in this folder. The rul
 python3 -m unittest
 ```
 
-PolyForm Noncommercial license. See LICENSE.
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). You can read, use, change and share this for personal and other noncommercial work. Business use needs my written permission, with one exception: you may run it at work to evaluate it or to review my work.
