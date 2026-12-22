@@ -23,7 +23,7 @@ def read_json(path):
 
 def write_text(path, text):
     """Write to a side file first, so a failed write cannot leave half a file."""
-    path = Path(path)
+    path = Path(path).resolve()
     side = path.with_name(path.name + ".tmp")
     try:
         side.write_text(text, encoding="utf-8")

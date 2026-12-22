@@ -45,13 +45,13 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(closed.returncode, 0, closed.stderr)
         self.assertIn("Nothing is due", run("due", mine, "--today", "2031-05-15").stdout)
         self.assertEqual(run("log", mine).returncode, 0)
-        self.assertEqual(run("dash", mine).returncode, 1, "there is no snapshot yet")
+        self.assertEqual(run("dash", mine, "--today", "2031-05-15").returncode, 1, "there is no snapshot yet")
         week = json.loads((ROOT / "starter" / "snapshot.json").read_text())
         week["week_ending"] = "2031-05-11"
         for key in ("spend", "visits", "first_orders", "repeat_orders"):
             week["channels"][0][key] = 0
         (mine / "snapshots" / "2031-05-11.json").write_text(json.dumps(week))
-        dash = run("dash", mine)
+        dash = run("dash", mine, "--today", "2031-05-15")
         self.assertEqual(dash.returncode, 0, dash.stderr)
         self.assertTrue((mine / "dashboard.html").exists())
 

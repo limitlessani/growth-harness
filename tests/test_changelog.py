@@ -81,6 +81,14 @@ class AddingAChange(FolderTest):
         self.assertEqual((self.folder / "changes.json").read_bytes(), before)
         self.assertEqual(list(self.folder.glob("*.tmp")), [])
 
+    def test_a_linked_file_stays_a_link(self):
+        real, link = self.folder / "real.json", self.folder / "link.json"
+        real.write_text("[]")
+        link.symlink_to(real)
+        company.write_text(link, "[1]")
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(real.read_text(), "[1]")
+
     def test_an_open_entry_cannot_already_hold_a_result(self):
         self.write("changes.json", [entry(id="x", status="open", actual="great")])
         with self.assertRaises(Refused):

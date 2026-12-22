@@ -65,6 +65,9 @@ class WordCheck(FolderTest):
                 self.write("ads/ad.txt", text)
                 self.assertTrue(wordcheck.check(self.folder / "words.json", [self.folder / "ads"]).failed)
 
+    def test_raw_text_blocks_in_svg_are_copy(self):
+        self.assertTrue(self.check("<svg><text><![CDATA[world class]]></text></svg>", "ad.svg").failed)
+
     def test_page_description_and_button_values_are_copy(self):
         for text in ('<meta name="description" content="world class">', '<input value="world class">'):
             with self.subTest(text):

@@ -24,7 +24,7 @@ Fill `grid.md` with 10 concepts or more. Every concept makes four choices:
 - **look**: what it feels like at a glance
 - **opening**: how the first line starts, such as a question, a number or a confession
 
-Any two concepts may match on one choice at most. Use four or more values for each choice, or this cannot work. Include one concept you would not have picked yourself.
+Any two concepts may match on one choice at most. For each choice, use a short list of four or five values and repeat them. The check refuses a new phrase in every cell. Include one concept you would not have picked yourself.
 
 Run `python3 growth.py grid <round>/grid.md`. When two concepts are too alike, write a new idea for one of them. Do not just rename its cells.
 

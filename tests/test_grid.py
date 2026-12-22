@@ -23,7 +23,7 @@ class GridCheck(FolderTest):
         self.assertIn("10", self.problems(rows(9))[0])
 
     def test_two_concepts_too_alike_fails_and_names_both(self):
-        lines = rows(10) + ["| C99 | copy | A0 | f0 | l9 | o9 | text |"]
+        lines = rows(12) + ["| C99 | copy | A0 | f0 | l9 | o9 | text |"]
         found = self.problems(lines)
         self.assertEqual(len(found), 1)
         self.assertIn("C01", found[0])
@@ -39,7 +39,7 @@ class GridCheck(FolderTest):
         self.assertEqual(len(self.problems(lines)), 1)
 
     def test_small_typing_differences_do_not_make_a_choice_new(self):
-        lines = rows(10) + ["| C99 | copy | **A0**. | f0\u00a0 | l9 | o9 | text |"]
+        lines = rows(12) + ["| C99 | copy | **A0**. | f0\u00a0 | l9 | o9 | text |"]
         self.assertEqual(len(self.problems(lines)), 1)
 
     def test_a_table_without_its_dash_row_keeps_every_concept(self):
@@ -54,6 +54,12 @@ class GridCheck(FolderTest):
     def test_a_file_with_no_grid_is_refused(self):
         with self.assertRaises(Refused):
             grid.check(self.write("grid.md", "nothing here"))
+
+    def test_a_new_phrase_in_every_cell_does_not_count_as_different(self):
+        lines = ["| C%02d | n | a%d | f%d | l%d | o%d | text |" % ((i,) * 5) for i in range(1, 13)]
+        found = self.problems(lines)
+        self.assertEqual(len(found), 4)
+        self.assertIn("angle", found[0])
 
     def test_a_missing_file_is_refused(self):
         with self.assertRaises(Refused):

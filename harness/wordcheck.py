@@ -72,6 +72,10 @@ class PageText(HTMLParser):
         if tag not in INLINE:
             self.put(BREAK)
 
+    def unknown_decl(self, data):
+        if data.startswith("CDATA["):
+            self.handle_data(data[len("CDATA["):])
+
     def handle_data(self, data):
         if not self.hidden:
             self.put(data)

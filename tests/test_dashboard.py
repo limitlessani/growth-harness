@@ -74,6 +74,11 @@ class Dashboard(FolderTest):
                 self.build()
             self.write(name, good[name])
 
+    def test_a_week_that_has_not_ended_is_refused(self):
+        self.build(today="2031-05-18")
+        with self.assertRaises(Refused):
+            self.build(today="2031-05-17")
+
     def test_a_missing_week_is_not_called_the_week_before(self):
         self.assertIn("the week before", self.build())
         (self.folder / "snapshots/2031-05-11.json").unlink()

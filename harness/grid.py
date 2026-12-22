@@ -43,6 +43,11 @@ def check(path):
             problems.append(f"Row {number}: the id is empty or used twice ({row['id']})")
         seen.add(row["id"].lower())
         problems += [f"{row['id']}: {axis} is empty" for axis in AXES if not row.get(axis)]
+    for axis in AXES:
+        used = {row_value(row, axis) for row in rows} - {""}
+        if len(used) > max(len(rows), MINIMUM) / 2:
+            problems.append(f"{axis} has {len(used)} different values. Reuse a short list, at most half as many as "
+                            "there are concepts, or the check cannot see which ones are alike")
     for one, two in combinations(rows, 2):
         same = [axis for axis in AXES if row_value(one, axis) and row_value(one, axis) == row_value(two, axis)]
         if len(same) > MOST_SHARED:

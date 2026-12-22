@@ -67,7 +67,7 @@ You can do every step by hand. To use agents, start them in this folder. The rul
 ## What it does not do
 
 - It does not connect to ad accounts. You or your agent bring the numbers in as one small file a week.
-- It checks that an approver's name is on the list. It cannot prove that the person said yes.
+- It checks that an approver's name is on the list. It cannot prove that the person said yes, or that a date given with `--today` is true.
 - It checks that an expected result is written down, not that it is a good one. Ask for a number.
 - It does not tell you if a result is statistically sound. Small tests stay small, and the log should say so.
 

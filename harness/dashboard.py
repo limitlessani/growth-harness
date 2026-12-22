@@ -15,7 +15,7 @@ def is_count(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
 
 
-def load_weeks(folder, steps, channels):
+def load_weeks(folder, steps, channels, today):
     """Read every snapshot, oldest first, and refuse ones with gaps."""
     weeks, found = [], []
     for path in sorted((Path(folder) / "snapshots").glob("*.json")):
@@ -27,6 +27,8 @@ def load_weeks(folder, steps, channels):
             found.append(f"{path.name}: week_ending is not a date like 2031-04-06")
         elif path.stem != week["week_ending"]:
             found.append(f"{path.name}: the file name and week_ending ({week['week_ending']}) do not match")
+        elif week["week_ending"] > today:
+            found.append(f"{path.name}: this week has not ended yet. Today is {today}")
         rows = week.get("channels") or []
         names = [row.get("name") for row in rows]
         if not rows:
@@ -174,7 +176,7 @@ def build(folder, today=None):
     about, today = company.load(folder), company.today_for(folder, today)
     channels = company.load_channels(folder)
     steps, sign = about["funnel"], escape(about["currency"])
-    weeks = load_weeks(folder, steps, {channel["name"] for channel in channels})
+    weeks = load_weeks(folder, steps, {channel["name"] for channel in channels}, today)
     entries = changelog.load(folder)
     week, before = weeks[-1], weeks[-2] if len(weeks) > 1 else None
     first, last = steps[-2], steps[-1]

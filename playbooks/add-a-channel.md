@@ -21,7 +21,7 @@ Start agents with read access. Give write access later, for the actions you need
 - Check that your own test orders can be left out.
 - Write the date in `tracking_checked_on` in `channels.json`.
 
-The dashboard shows a warning for any channel that spent money before that date.
+The dashboard shows a warning for any channel that spent money in a week that ended before that date. It cannot see single days.
 
 ## 4. Test plan
 
